@@ -54,13 +54,12 @@ export function getLocalBusinessJsonLd() {
     logo: `${siteConfig.url}/logo.png`,
     telephone: siteConfig.phone.href.replace("tel:", ""),
     email: siteConfig.email.display,
-    address: {
+    address: siteConfig.addresses.map(({ postal }) => ({
       "@type": "PostalAddress",
-      streetAddress: "Multan Road, opposite Bloom Park Society",
-      addressLocality: "Shorkot City",
-      addressRegion: "Jhang",
+      ...postal,
       addressCountry: "PK",
-    },
+    })),
+    hasMap: siteConfig.addresses.find((address) => address.map)?.map?.href,
     sameAs: [
       siteConfig.social.facebook,
       siteConfig.social.instagram,

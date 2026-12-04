@@ -1,5 +1,45 @@
 import { products } from "@/lib/products";
 
+export type SiteAddress = {
+  label: string;
+  text: string;
+  postal: {
+    streetAddress: string;
+    addressLocality: string;
+    addressRegion: string;
+  };
+  map?: {
+    href: string;
+    embedSrc: string;
+  };
+};
+
+const addresses: SiteAddress[] = [
+  {
+    label: "Head Office and Factory",
+    text: "Jamia Bus Stop, Defence Rd, Sherwani Town, Lahore.",
+    postal: {
+      streetAddress: "Jamia Bus Stop, Defence Road, Sherwani Town",
+      addressLocality: "Lahore",
+      addressRegion: "Punjab",
+    },
+    map: {
+      href: "https://www.google.com/maps?q=31.427927,74.3385287&z=17&hl=en",
+      embedSrc:
+        "https://www.google.com/maps?q=31.427927,74.3385287&z=17&hl=en&output=embed",
+    },
+  },
+  {
+    label: "Shorkot Office",
+    text: "Multan road opposite to Bloom park society, Shorkot City, District Jhang.",
+    postal: {
+      streetAddress: "Multan Road, opposite Bloom Park Society",
+      addressLocality: "Shorkot City",
+      addressRegion: "Jhang",
+    },
+  },
+];
+
 // Set NEXT_PUBLIC_SITE_URL to the real production domain when deploying.
 export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
@@ -25,14 +65,29 @@ export const siteConfig = {
     display: "qasimswitchgear@gmail.com",
     href: "mailto:qasimswitchgear@gmail.com",
   },
-  address:
-    "Multan road opposite to Bloom park society, Shorkot City, District Jhang.",
+  website: {
+    display: "www.alqasimswitchgears.com",
+    href: "https://www.alqasimswitchgears.com",
+  },
+  addresses,
   ceo: {
     title: "CEO",
     name: "Engineer Sarfraz Ahmad",
+    phone: {
+      display: "0319 1247525",
+      href: "tel:+923191247525",
+    },
+  },
+  director: {
+    title: "Director",
+    name: "Engineer Adnan Ashraf",
+    phone: {
+      display: "0301 4155070",
+      href: "tel:+923014155070",
+    },
   },
   social: {
-    facebook: "https://www.facebook.com/share/1R94QRXYP8/",
+    facebook: "https://www.facebook.com/profile.php?id=61563219915037",
     instagram:
       "https://www.instagram.com/sarfraz320p1674?utm_source=qr&igsh=MTk3bGhjdHJ6bGxlMA==",
     whatsapp: "https://wa.me/923191247525",
