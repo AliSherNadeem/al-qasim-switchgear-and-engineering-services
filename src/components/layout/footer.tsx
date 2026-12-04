@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Globe, Mail, MapPin, Phone } from "lucide-react";
+import { AddressText } from "@/components/layout/address-text";
 import { Container } from "@/components/layout/container";
 import { footerNav, siteConfig } from "@/lib/site-config";
 import { socialLinks } from "@/lib/social-links";
@@ -76,21 +77,23 @@ export function Footer() {
             Contact
           </h2>
           <ul className="mt-4 flex flex-col gap-3 text-sm text-primary-foreground/80">
-            <li>
-              <span className="block text-xs font-semibold tracking-wide text-primary-foreground/60 uppercase">
-                {siteConfig.ceo.title}
-              </span>
-              {siteConfig.ceo.name}
-            </li>
-            <li>
-              <a
-                href={siteConfig.phone.href}
-                className="flex items-center gap-2 transition-colors hover:text-primary-foreground"
-              >
-                <Phone className="size-4 shrink-0" aria-hidden="true" />
-                {siteConfig.phone.display}
-              </a>
-            </li>
+            {[siteConfig.ceo, siteConfig.director].map(
+              ({ title, name, phone }) => (
+                <li key={title}>
+                  <span className="block text-xs font-semibold tracking-wide text-primary-foreground/60 uppercase">
+                    {title}
+                  </span>
+                  {name}
+                  <a
+                    href={phone.href}
+                    className="flex items-center gap-2 transition-colors hover:text-primary-foreground"
+                  >
+                    <Phone className="size-4 shrink-0" aria-hidden="true" />
+                    {phone.display}
+                  </a>
+                </li>
+              ),
+            )}
             <li>
               <a
                 href={siteConfig.email.href}
@@ -100,10 +103,28 @@ export function Footer() {
                 {siteConfig.email.display}
               </a>
             </li>
-            <li className="flex items-start gap-2">
-              <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              <span>{siteConfig.address}</span>
+            <li>
+              <a
+                href={siteConfig.website.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 transition-colors hover:text-primary-foreground"
+              >
+                <Globe className="size-4 shrink-0" aria-hidden="true" />
+                {siteConfig.website.display}
+              </a>
             </li>
+            {siteConfig.addresses.map(({ label, text, map }) => (
+              <li key={label} className="flex items-start gap-2">
+                <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                <span>
+                  <span className="block text-xs font-semibold tracking-wide text-primary-foreground/60 uppercase">
+                    {label}
+                  </span>
+                  <AddressText text={text} map={map} />
+                </span>
+              </li>
+            ))}
           </ul>
           <div className="mt-5 -ml-2.5 flex items-center">
             {socialLinks.map(({ name, href, Icon }) => (

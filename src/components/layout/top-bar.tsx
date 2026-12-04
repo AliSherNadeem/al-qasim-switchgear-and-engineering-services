@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
+import { AddressText } from "@/components/layout/address-text";
 import { Container } from "@/components/layout/container";
 import { socialLinks } from "@/lib/social-links";
 import { siteConfig } from "@/lib/site-config";
@@ -56,10 +57,17 @@ export function TopBar() {
             </div>
           </div>
 
-          <span className="hidden items-start gap-1.5 text-right text-sm font-medium md:flex">
-            <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            {siteConfig.address}
-          </span>
+          <ul className="hidden flex-col gap-1 text-sm font-medium md:flex">
+            {siteConfig.addresses.map(({ label, text, map }) => (
+              <li key={label} className="flex items-start gap-1.5 text-right">
+                <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                <span>
+                  <span className="font-bold">{label}:</span>{" "}
+                  <AddressText text={text} map={map} />
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </div>
