@@ -55,7 +55,7 @@ export default function RootLayout({
       lang="en"
       className={`${sourceSans.variable} ${poppins.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col" suppressHydrationWarning>
         <JsonLd data={getLocalBusinessJsonLd()} />
         <SiteHeader />
         <main className="flex-1">{children}</main>
