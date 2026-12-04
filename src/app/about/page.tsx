@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Container } from "@/components/layout/container";
-import { siteConfig } from "@/lib/site-config";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({
@@ -53,10 +52,9 @@ export default function AboutPage() {
             to finish.
           </p>
           <p>
-            The company is led by our CEO, {siteConfig.ceo.name}, who
-            oversees the engineering and manufacturing side of every project
-            we take on. We are based in Shorkot City, Punjab, and take on
-            work across Pakistan.
+            The company (AL-Qasim Switchgears Pvt. ltd) who oversees the
+            Engineering and Manufacturing side of every project that we take
+            on work across Pakistan.
           </p>
         </div>
       </div>
