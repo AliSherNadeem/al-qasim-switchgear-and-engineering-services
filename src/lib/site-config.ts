@@ -29,15 +29,6 @@ const addresses: SiteAddress[] = [
         "https://www.google.com/maps?q=31.427927,74.3385287&z=17&hl=en&output=embed",
     },
   },
-  {
-    label: "Shorkot Office",
-    text: "Multan road opposite to Bloom park society, Shorkot City, District Jhang.",
-    postal: {
-      streetAddress: "Multan Road, opposite Bloom Park Society",
-      addressLocality: "Shorkot City",
-      addressRegion: "Jhang",
-    },
-  },
 ];
 
 // Set NEXT_PUBLIC_SITE_URL to the real production domain when deploying.
