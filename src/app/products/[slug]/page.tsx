@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { JsonLd } from "@/components/seo/json-ld";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb";
 import { getProductBySlug, products } from "@/lib/products";
 import type { ProductImage } from "@/lib/products";
 import {
-  getProductBreadcrumbJsonLd,
+  getBreadcrumbJsonLd,
   getProductJsonLd,
 } from "@/lib/structured-data";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -103,6 +95,12 @@ export default async function ProductPage({
     notFound();
   }
 
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    { name: product.name, path: `/products/${product.slug}` },
+  ];
+
   const index = products.findIndex((item) => item.slug === product.slug);
   const reversed = index % 2 === 1;
 
@@ -115,27 +113,9 @@ export default async function ProductPage({
   return (
     <Container className="py-16 sm:py-20">
       <JsonLd data={getProductJsonLd(product)} />
-      <JsonLd data={getProductBreadcrumbJsonLd(product)} />
+      <JsonLd data={getBreadcrumbJsonLd(breadcrumbs)} />
 
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/">Home</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink asChild>
-              <Link href="/products">Products</Link>
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>{product.name}</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
+      <PageBreadcrumb entries={breadcrumbs} />
 
       <h1 className="mt-8 text-3xl font-bold tracking-tight sm:mt-10 sm:text-4xl">
         {product.name}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2, Home, Menu, Package, Phone, type LucideIcon } from "lucide-react";
+import { Building2, Home, Menu, Package, Phone, Users, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import {
@@ -35,6 +35,7 @@ const navIcons: Record<string, LucideIcon> = {
   "/": Home,
   "/about": Building2,
   "/products": Package,
+  "/clients": Users,
   "/contact": Phone,
 };
 

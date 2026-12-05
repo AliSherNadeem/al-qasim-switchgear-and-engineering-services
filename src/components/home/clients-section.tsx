@@ -1,6 +1,7 @@
-import { ClientLogoCard } from "@/components/home/client-logo-card";
+import Link from "next/link";
+import { ClientLogoGrid } from "@/components/clients/client-logo-grid";
 import { Container } from "@/components/layout/container";
-import { clients } from "@/lib/clients";
+import { Button } from "@/components/ui/button";
 
 export function ClientsSection() {
   return (
@@ -15,13 +16,13 @@ export function ClientsSection() {
           </p>
         </div>
 
-        <ul className="mt-10 flex flex-wrap justify-center gap-4 sm:gap-6">
-          {clients.map((client) => (
-            <li key={client.name} className="w-[calc(50%-0.5rem)] sm:w-52">
-              <ClientLogoCard {...client} />
-            </li>
-          ))}
-        </ul>
+        <ClientLogoGrid className="mt-10" />
+
+        <div className="mt-10 text-center">
+          <Button asChild size="lg" className="h-11 px-6">
+            <Link href="/clients">More about our clients</Link>
+          </Button>
+        </div>
       </Container>
     </section>
   );

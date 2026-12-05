@@ -17,30 +17,21 @@ export function getProductJsonLd(product: Product) {
   };
 }
 
-export function getProductBreadcrumbJsonLd(product: Product) {
+export type BreadcrumbEntry = {
+  name: string;
+  path: string;
+};
+
+export function getBreadcrumbJsonLd(entries: BreadcrumbEntry[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: siteConfig.url,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Products",
-        item: `${siteConfig.url}/products`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: product.name,
-        item: `${siteConfig.url}/products/${product.slug}`,
-      },
-    ],
+    itemListElement: entries.map(({ name, path }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: path === "/" ? siteConfig.url : `${siteConfig.url}${path}`,
+    })),
   };
 }
 
