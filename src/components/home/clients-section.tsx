@@ -1,7 +1,6 @@
+import { ClientLogoCard } from "@/components/home/client-logo-card";
 import { Container } from "@/components/layout/container";
-
-// Placeholder slots until real client names/logos are provided.
-const PLACEHOLDER_CLIENT_COUNT = 6;
+import { clients } from "@/lib/clients";
 
 export function ClientsSection() {
   return (
@@ -16,18 +15,13 @@ export function ClientsSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
-          {Array.from({ length: PLACEHOLDER_CLIENT_COUNT }).map((_, index) => (
-            <div
-              key={index}
-              className="flex aspect-[3/2] items-center justify-center rounded-xl border-2 border-dashed border-muted-foreground/30"
-            >
-              <span className="text-sm text-muted-foreground">
-                Client Logo
-              </span>
-            </div>
+        <ul className="mt-10 flex flex-wrap justify-center gap-4 sm:gap-6">
+          {clients.map((client) => (
+            <li key={client.name} className="w-[calc(50%-0.5rem)] sm:w-52">
+              <ClientLogoCard {...client} />
+            </li>
           ))}
-        </div>
+        </ul>
       </Container>
     </section>
   );
