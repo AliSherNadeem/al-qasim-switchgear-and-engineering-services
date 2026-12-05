@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Phone } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { AddressText } from "@/components/layout/address-text";
 import { Container } from "@/components/layout/container";
 import { socialLinks } from "@/lib/social-links";
@@ -32,29 +32,19 @@ export function TopBar() {
         </Link>
 
         <div className="flex flex-col items-start gap-2 text-secondary-foreground sm:items-end">
-          <div className="flex items-center gap-3 sm:gap-4">
-            <a
-              href={siteConfig.phone.href}
-              className="flex items-center gap-1.5 text-sm font-medium transition-opacity hover:opacity-80"
-            >
-              <Phone className="size-4" aria-hidden="true" />
-              {siteConfig.phone.display}
-            </a>
-
-            <div className="flex items-center">
-              {socialLinks.map(({ name, href, Icon }) => (
-                <a
-                  key={name}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={name}
-                  className="flex size-11 items-center justify-center transition-opacity hover:opacity-80"
-                >
-                  <Icon className="size-4" />
-                </a>
-              ))}
-            </div>
+          <div className="flex items-center">
+            {socialLinks.map(({ name, href, Icon }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={name}
+                className="flex size-11 items-center justify-center transition-opacity hover:opacity-80"
+              >
+                <Icon className="size-4" />
+              </a>
+            ))}
           </div>
 
           <ul className="hidden flex-col gap-1 text-sm font-medium md:flex">

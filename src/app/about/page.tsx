@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/metadata";
 export const metadata = buildPageMetadata({
   title: "About Us",
   description:
-    "Learn about Al-Qasim Switch Gear Manufacturing and Engineering Services, based in Shorkot City, and the panels we manufacture and install.",
+    "Learn about Al-Qasim Switch Gear Manufacturing and Engineering Services, based in Lahore, and the panels we manufacture and install.",
   path: "/about",
 });
 
