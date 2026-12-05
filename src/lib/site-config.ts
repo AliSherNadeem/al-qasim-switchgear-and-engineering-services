@@ -95,6 +95,7 @@ export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Products", href: "/products" },
+  { label: "Our Clients", href: "/clients" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -105,7 +106,7 @@ export const footerNav = {
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
     { label: "Vision / Mission / Quality Policy", href: "/#mission-vision" },
-    { label: "Valuable Clients", href: "/#clients" },
+    { label: "Valuable Clients", href: "/clients" },
     { label: "Certification", href: "#" },
     { label: "Contact Us", href: "/contact" },
   ] satisfies NavItem[],
