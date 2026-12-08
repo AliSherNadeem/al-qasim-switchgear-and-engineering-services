@@ -37,7 +37,8 @@ export default function AboutPage() {
           <p>
             Al-Qasim Switch Gear Manufacturing and Engineering Services is
             engaged in designing, manufacturing, erecting, testing, and
-            commissioning switchgear and control panels for these projects.
+            commissioning switchgear and control panels for these projects Like
+            (Flour Mills,Feed Mills, Rice Mills, Oil Mills, Steel Mills, Cotton Factories, Juice Factories) etc.
             We design each panel around what a project actually needs, build
             it in our own workshop, and install it on site ourselves rather
             than passing the work on to someone else.
