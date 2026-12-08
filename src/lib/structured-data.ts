@@ -55,6 +55,7 @@ export function getLocalBusinessJsonLd() {
       siteConfig.social.facebook,
       siteConfig.social.instagram,
       siteConfig.social.tiktok,
+      siteConfig.social.linkedin,
     ],
   };
 }

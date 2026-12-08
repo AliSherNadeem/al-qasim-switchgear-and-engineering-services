@@ -83,6 +83,7 @@ export const siteConfig = {
       "https://www.instagram.com/sarfraz320p1674?utm_source=qr&igsh=MTk3bGhjdHJ6bGxlMA==",
     whatsapp: "https://wa.me/923191247525",
     tiktok: "https://vm.tiktok.com/ZS9h8Hod6VQon-RsFfX/",
+    linkedin: "https://www.linkedin.com/in/sarfraz-ahmad-341844312",
   },
 } as const;
 
