@@ -10,7 +10,7 @@ import { getBreadcrumbJsonLd } from "@/lib/structured-data";
 export const metadata = buildPageMetadata({
   title: "Our Clients",
   description:
-    "Al-Qasim Switch Gear clients include Pakistan State Oil, Attock Petroleum, Engro, Unilever, Nishat Mills and Meezan Bank.",
+    "Al-Qasim Switch Gear clients include Pakistan State Oil, Attock Petroleum, Engro, Unilever, Nishat Mills, Habib Bank and Meezan Bank.",
   path: "/clients",
 });
 
